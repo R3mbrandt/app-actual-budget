@@ -9,6 +9,11 @@ server {
     include /etc/nginx/includes/server_params.conf;
     include /etc/nginx/includes/proxy_params.conf;
 
+    # Match the TCP peer, not the client-supplied X-Forwarded-For header.
+    # The Supervisor publishes the port on all host interfaces.
+    allow 192.168.178.0/24;
+    deny all;
+
     {{ if .ssl }}
     include /etc/nginx/includes/ssl_params.conf;
 
