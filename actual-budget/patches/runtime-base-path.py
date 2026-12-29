@@ -331,12 +331,22 @@ def patch_database_worker(path: Path) -> None:
         where=path.name,
     )
 
-    # Where sql.js goes looking for its WebAssembly build.
+    # The sqlite-wasm filesystem uses a separate helper for the index and
+    # the files it loads lazily. Both URLs are relative to the site root.
+    text = substitute(
+        text,
+        r"async function fetchBundled\(url\)\{let response=await fetch\(url\);",
+        "async function fetchBundled(url){let response=await fetch((self.__actualPublicUrl||``)+url);",
+        expected=1,
+        where=path.name,
+    )
+
+    # Both sql.js and initSqlite3 need the base for their WebAssembly builds.
     text = substitute(
         text,
         r"\{baseURL=`/`,wasmBinary=",
         "{baseURL=(self.__actualPublicUrl||``)+`/`,wasmBinary=",
-        expected=1,
+        expected=2,
         where=path.name,
     )
 

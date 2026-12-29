@@ -1,9 +1,9 @@
 ---
-name: Actual Budget
-version: dev
-slug: actual-budget
+name: Actual Budget (lokal)
+version: "26.12.0"
+slug: actual_budget_local
 description: Local-first personal finance and envelope budgeting
-url: https://github.com/hassio-addons/app-actual-budget
+url: https://github.com/R3mbrandt/app-actual-budget
 ingress: true
 ingress_port: 1337
 ingress_stream: true
