@@ -99,7 +99,7 @@ LABEL \
     org.opencontainers.image.authors="Franck Nijhof <opensource@frenck.dev>" \
     org.opencontainers.image.licenses="MIT" \
     org.opencontainers.image.source="https://github.com/R3mbrandt/app-actual-budget" \
-    org.opencontainers.image.documentation="https://github.com/R3mbrandt/app-actual-budget/blob/ha-26.12.0/actual-budget/DOCS.md" \
+    org.opencontainers.image.documentation="https://github.com/R3mbrandt/app-actual-budget/blob/ha/actual_budget_local/DOCS.md" \
     org.opencontainers.image.created=${BUILD_DATE} \
     org.opencontainers.image.revision=${BUILD_REF} \
     org.opencontainers.image.version=${BUILD_VERSION}
