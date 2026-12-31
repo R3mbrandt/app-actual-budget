@@ -1,5 +1,16 @@
 ---
 configuration:
+  budget_sensors:
+    name: Budget sensors
+    description: >-
+      Publish available amounts to Home Assistant via MQTT every five minutes.
+      Home Assistant users can see these values and Recorder may store them.
+  budget_sync_id:
+    name: Budget sync ID
+    description: Copy the sync ID from the budget's advanced settings in Actual.
+  budget_api_key:
+    name: Budget API key
+    description: Use a dedicated Actual API key scoped to this budget.
   log_level:
     name: Log level
     description: >-

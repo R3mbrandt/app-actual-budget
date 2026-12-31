@@ -43,6 +43,8 @@ RUN \
         --no-update-notifier \
         --omit=dev \
         "@actual-app/sync-server@${ACTUAL_VERSION}" \
+        "@actual-app/api@${ACTUAL_VERSION}" \
+        "mqtt@5.18.1" \
     \
     && python3 /patches/runtime-base-path.py \
         /opt/actual/node_modules/@actual-app/web/build \

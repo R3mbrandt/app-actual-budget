@@ -138,6 +138,36 @@ The private key file to use for SSL.
 
 **Note**: _The file MUST be stored in `/ssl/`, which is the default_
 
+## Budget sensors in Home Assistant
+
+The optional MQTT sensors show the available balance for each visible expense
+category and group in the current month. They use Actual's balances, including
+carryovers and negative amounts. The app also reports the amount left to
+allocate, the budget month and the last successful refresh. It reads the
+budget every five minutes and uses the Home Assistant time zone.
+
+**Privacy.** Home Assistant users with access to the entities can see the
+amounts without logging in to Actual. Recorder may keep their history.
+Use a trusted MQTT broker. The app publishes the values without the MQTT
+retain flag. The API key is stored in the app options and may be included
+in backups.
+
+1. Enable the MQTT integration with discovery on the default `homeassistant`
+   prefix and run an MQTT service provided by Supervisor.
+2. In Actual, copy the budget's sync ID from the advanced settings. Create a
+   dedicated API key for that budget alone, with shared bank access disabled.
+   The key can edit the budget. The sensor service only reads it and syncs
+   a temporary copy. It never starts a bank sync.
+3. Set `budget_sync_id` and `budget_api_key` in the app configuration, enable
+   `budget_sensors` and restart the app. The option defaults to off.
+4. Open the MQTT integration in Home Assistant and look for the Actual Budget
+   device. The amounts are in EUR. The service supports a single budget
+   without end-to-end encryption.
+
+To stop publishing, switch off `budget_sensors`, clear the key and restart the
+app. Revoke the dedicated key in Actual. Existing history follows your Recorder
+settings.
+
 ## Direct access
 
 By default the web interface is only reachable through Home Assistant's
