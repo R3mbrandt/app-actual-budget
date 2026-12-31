@@ -1,12 +1,13 @@
 ---
 name: Actual Budget (lokal)
-version: "26.12.0-1"
+version: "26.12.0-2"
 slug: actual_budget_local
 description: Local-first personal finance and envelope budgeting
 url: https://github.com/R3mbrandt/app-actual-budget
 ingress: true
 ingress_port: 1337
 ingress_stream: true
+panel_admin: false
 panel_icon: mdi:cash-multiple
 init: false
 arch:
