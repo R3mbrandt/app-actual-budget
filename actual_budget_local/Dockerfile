@@ -31,7 +31,11 @@ COPY patches /patches
 # which is the object files a compiled module leaves next to its binary.
 # hadolint ignore=DL3016
 RUN \
+    # Alpine ships musl-dev for the current musl revision. Refresh the
+    # base image's musl constraints only in the disposable builder.
     apk add --no-cache \
+        musl \
+        musl-utils \
         build-base=0.5-r4 \
         nodejs=24.24.0-r0 \
         npm=11.12.1-r0 \
