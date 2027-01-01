@@ -22,7 +22,7 @@ export function currentMonth(now, timeZone) {
 
 export function snapshot(budget, deviceId, now) {
   const components = {};
-  const state = { month: budget.month, updated: now.toISOString() };
+  const state = { month: budget.month, updated: now.toISOString(), spent: {} };
   function add(id, name, device_class) {
     if (!/^[a-zA-Z0-9_]+$/.test(id)) throw new Error('Invalid sensor ID');
     components[id] = {
@@ -31,12 +31,20 @@ export function snapshot(budget, deviceId, now) {
       expire_after: 2 * interval / 1000,
     };
   }
-  function money(id, name, cents) {
+  function money(id, name, cents, spent) {
     if (!Number.isSafeInteger(cents)) throw new Error('Invalid budget amount');
     add(id, name, 'monetary');
     components[id].unit_of_measurement = 'EUR';
     components[id].suggested_display_precision = 2;
     state[id] = (cents / 100).toFixed(2);
+    if (spent !== undefined) {
+      if (!Number.isSafeInteger(spent)) throw new Error('Invalid spending amount');
+      // Actual reports debits as negative cents. Show net spending as positive EUR.
+      state.spent[id] = -spent / 100;
+      components[id].json_attributes_topic = deviceId + '/state';
+      components[id].json_attributes_template =
+        '{{ {"spent": value_json.spent.' + id + '} | to_json }}';
+    }
   }
 
   money('to_budget', 'Noch zu verteilen', budget.toBudget);
@@ -44,10 +52,10 @@ export function snapshot(budget, deviceId, now) {
   add('updated', 'Letzte Aktualisierung', 'timestamp');
   for (const group of budget.categoryGroups) {
     if (group.hidden || group.is_income) continue;
-    money('group_' + group.id.replaceAll('-', '_'), 'Gruppe ' + group.name, group.balance);
+    money('group_' + group.id.replaceAll('-', '_'), 'Gruppe ' + group.name, group.balance, group.spent);
     for (const category of group.categories) {
       if (category.hidden || category.is_income) continue;
-      money('category_' + category.id.replaceAll('-', '_'), category.name, category.balance);
+      money('category_' + category.id.replaceAll('-', '_'), category.name, category.balance, category.spent);
     }
   }
   return { components, state };
